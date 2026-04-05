@@ -1,0 +1,171 @@
+<div class="max-w-4xl mx-auto space-y-8 animate-fade-in-up mt-4">
+  
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="md:col-span-2">
+      <app-glass-card>
+        <div class="text-center py-6 px-4 relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-b from-neon-green/5 to-transparent pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col items-center">
+            
+            <h2 class="text-slate-500 dark:text-gray-400 font-semibold mb-2 uppercase tracking-widest text-xs border border-gray-600 rounded-full px-3 py-1 inline-block">Mevcut Bakiyeniz</h2>
+            
+            <div class="text-5xl md:text-7xl font-black text-slate-800 dark:text-white tracking-tighter drop-shadow-2xl mb-4 flex items-center justify-center gap-1 mt-4">
+              <span class="text-neon-green">₺</span>
+              {{ balance() | number:'1.2-2' }}
+            </div>
+            
+            <div class="bg-black/30 border border-gray-200 dark:border-white/5 rounded-lg px-4 py-2 flex items-center gap-2">
+               <span class="w-2 h-2 rounded-full bg-neon-green animate-pulse"></span>
+               <p class="text-sm text-slate-600 dark:text-gray-300">Günlük Yevmiye Anlaşmanız: <strong class="text-slate-800 dark:text-white text-lg tracking-wider">{{ dailyWage() | currency:'TRY':'symbol-narrow':'1.0-0' }}</strong></p>
+            </div>
+
+          </div>
+        </div>
+      </app-glass-card>
+    </div>
+    
+    <div class="md:col-span-1 h-full">
+      <app-glass-card>
+         <div class="flex flex-col items-center justify-center h-full p-4 text-center">
+            <div class="w-16 h-16 rounded-full bg-neon-gold/10 border border-neon-gold/30 flex items-center justify-center mb-4 transition-transform hover:scale-110">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-neon-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            
+            <button (click)="showAdvanceForm = !showAdvanceForm" class="w-full py-4 bg-neon-gold/20 text-neon-gold font-extrabold uppercase tracking-widest rounded-xl border border-neon-gold/50 shadow-[0_0_15px_rgba(245,158,11,0.2)] hover:bg-neon-gold hover:text-white dark:text-black transition-all">
+              Avans İste
+            </button>
+            <p class="text-xs text-slate-400 dark:text-gray-500 mt-3">Anında onaya düşer.</p>
+         </div>
+      </app-glass-card>
+    </div>
+    
+    <!-- Yeni Eklenen: SGK, Mesai Takip ve Şikayet Kutusu -->
+    <div class="md:col-span-3">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-2">
+        <app-glass-card>
+          <div class="h-full p-5 flex flex-col justify-center items-center text-center">
+            <h3 class="text-slate-800 dark:text-white font-bold mb-3 flex items-center gap-2"><span class="text-2xl">📸</span> Mobil Mesai Takibi</h3>
+            <p class="text-xs text-slate-500 dark:text-gray-400 mb-5 leading-relaxed">İşe başlarken veya paydos ederken konumunuzla birlikte bir "Özçekim (Selfie)" atarak puantaj işleyin.</p>
+            
+            <label class="w-full cursor-pointer transition-all">
+              <input type="file" accept="image/capture, image/*" class="hidden" (change)="onShiftPhotoSelected($event)">
+              <div class="py-3 w-full rounded-lg font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2 transition-colors shadow-inner border border-dashed"
+                   [ngClass]="shiftStatus === 'OUT' ? 'bg-neon-green/10 text-neon-green border-neon-green/50 hover:bg-neon-green/20' : 'bg-neon-gold/10 text-neon-gold border-neon-gold/50 hover:bg-neon-gold/20'"
+                   [class.opacity-50]="shiftLoading"
+                   [class.animate-pulse]="shiftLoading">
+                <svg *ngIf="!shiftLoading" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                <span *ngIf="!shiftLoading">{{ shiftStatus === 'OUT' ? 'İşe Başla (Foto Çek)' : 'Paydos (Foto Çek)' }}</span>
+                <span *ngIf="shiftLoading">Yükleniyor...</span>
+              </div>
+            </label>
+         </div>
+        </app-glass-card>
+
+        <app-glass-card>
+          <div class="p-5">
+             <h3 class="text-neon-green font-bold mb-4 flex items-center gap-2"><span class="text-2xl">🛡️</span> SGK & Özlük Bilgileri Panosu</h3>
+             <ul class="space-y-3 text-sm">
+               <li class="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span class="text-slate-500 dark:text-gray-400 font-medium uppercase tracking-wider">SGK Sicil No:</span> <span class="text-slate-800 dark:text-white font-mono font-bold">{{ sgkInfo.no }}</span></li>
+               <li class="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span class="text-slate-500 dark:text-gray-400 font-medium uppercase tracking-wider">İşe Giriş Tarihi:</span> <span class="text-slate-800 dark:text-white font-bold">{{ sgkInfo.entryDate }}</span></li>
+               <li class="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span class="text-slate-500 dark:text-gray-400 font-medium uppercase tracking-wider">İSG Eğitimi:</span> <span class="text-blue-400 font-bold uppercase tracking-wider">{{ sgkInfo.isg }}</span></li>
+               <li class="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span class="text-slate-500 dark:text-gray-400 font-medium uppercase tracking-wider">Sigorta Kaydı:</span> <span class="text-neon-green font-black uppercase">{{ sgkInfo.status }}</span></li>
+               <li class="flex justify-between"><span class="text-slate-500 dark:text-gray-400 font-medium uppercase tracking-wider">Kayıtlı Çalışılan Gün:</span> <span class="text-neon-gold font-black">{{ sgkInfo.workedDays }} Gün</span></li>
+             </ul>
+          </div>
+        </app-glass-card>
+
+        <app-glass-card>
+          <div class="p-5 h-full flex flex-col justify-center">
+             <h3 class="text-slate-800 dark:text-white font-bold mb-2 flex items-center gap-2"><span class="text-2xl">📣</span> Gizli Şikayet & Öneri Hattı</h3>
+             <p class="text-xs text-slate-500 dark:text-gray-400 mb-5 leading-relaxed">Şantiye içi aksaklıkları, taleplerinizi veya güvenlik sorunlarını yönetime doğrudan iletebilirsiniz.</p>
+             <button (click)="showComplaintForm = !showComplaintForm" class="w-full py-3 bg-neon-red/10 border border-neon-red/30 hover:bg-neon-red/20 text-neon-red rounded-lg transition-colors text-sm font-black uppercase tracking-wider">
+               {{ showComplaintForm ? 'Gizle' : 'Yeni Bildirim Yaz (Bize Ulaşın)' }}
+             </button>
+          </div>
+        </app-glass-card>
+      </div>
+
+      <div *ngIf="showComplaintForm" class="mt-4 animate-fade-in-up">
+        <app-glass-card>
+          <form (ngSubmit)="submitComplaint()" class="p-6 space-y-5">
+            <div>
+              <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold tracking-wider">Durum Özeti / Konu</label>
+              <input type="text" [(ngModel)]="comp.subject" name="sub" class="mt-1 w-full bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 focus:border-neon-red focus:outline-none rounded-lg px-4 py-3 text-slate-800 dark:text-white transition-colors" required placeholder="Neden yazıyorsunuz?">
+            </div>
+            <div>
+              <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold tracking-wider">Açıklamanız (Mesaj)</label>
+              <textarea [(ngModel)]="comp.message" name="msg" rows="4" class="mt-1 w-full bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 focus:border-neon-red focus:outline-none rounded-lg px-4 py-3 text-slate-800 dark:text-white transition-colors" required placeholder="Lütfen detaylı bilgi verin..."></textarea>
+            </div>
+            <div>
+              <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold tracking-wider">Kanıt / Etiket Fotoğrafı (Opsiyonel)</label>
+              <input type="file" accept="image/*, image/capture" (change)="onFileSelected($event)" class="mt-1 w-full bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-neon-red/20 file:text-neon-red hover:file:bg-neon-red/30 focus:outline-none transition-colors">
+              <p *ngIf="comp.attachedPhoto" class="text-xs text-neon-green mt-2 font-mono flex items-center gap-1">
+                <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                Yüklendi: {{ comp.attachedPhoto }}
+              </p>
+            </div>
+            <button type="submit" class="w-full bg-neon-red/20 text-neon-red border border-neon-red/30 py-3 rounded-lg font-black uppercase tracking-widest hover:bg-neon-red/40 hover:shadow-neon-red-glow transition-all">Sisteme İlet</button>
+          </form>
+        </app-glass-card>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showAdvanceForm" class="animate-fade-in-up">
+    <app-glass-card>
+      <div class="p-4">
+        <h3 class="text-lg font-bold text-neon-gold mb-4 border-b border-gray-300 dark:border-white/10 pb-2 uppercase tracking-widest flex items-center gap-2">
+           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+           Yeni Avans Talep Formu
+        </h3>
+        <form (ngSubmit)="requestAdvance()" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+           <div class="md:col-span-1">
+             <label class="block text-xs uppercase tracking-wider font-semibold text-slate-500 dark:text-gray-400 mb-2">Tutar (TL)</label>
+             <input type="number" [(ngModel)]="adv.amount" name="amt" required class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-xl text-slate-800 dark:text-white focus:outline-none focus:border-neon-gold font-bold text-lg">
+           </div>
+           <div class="md:col-span-3">
+             <label class="block text-xs uppercase tracking-wider font-semibold text-slate-500 dark:text-gray-400 mb-2">Talep Sebebi (Gerekçe)</label>
+             <input type="text" [(ngModel)]="adv.reason" name="rsn" required class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-xl text-slate-800 dark:text-white focus:outline-none focus:border-neon-gold placeholder-gray-600" placeholder="Örn: Ev kirası ve nakliye masrafı">
+           </div>
+           <div class="md:col-span-1">
+             <button type="submit" class="w-full h-full min-h-[50px] py-3 bg-neon-gold text-white dark:text-black font-extrabold uppercase rounded-xl hover:shadow-[0_0_20px_rgba(245,158,11,0.6)] transition-all flex items-center justify-center">Gönder</button>
+           </div>
+        </form>
+      </div>
+    </app-glass-card>
+  </div>
+
+  <div class="flex items-center justify-between mb-4 mt-8 px-2 border-b border-gray-300 dark:border-white/10 pb-4">
+    <h3 class="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
+       Banka / Cüzdan Dökümü
+    </h3>
+    <span class="text-sm font-bold text-slate-500 dark:text-gray-400 bg-white/60 dark:bg-white/5 border border-gray-300 dark:border-white/10 px-4 py-1.5 rounded-full uppercase tracking-widest shadow-inner">Tüm İşlemler</span>
+  </div>
+  
+  <app-glass-card>
+    <div class="space-y-4 p-2">
+       <div *ngFor="let tr of transactions" class="flex justify-between items-center py-4 border border-gray-200 dark:border-white/5 bg-white/60 dark:bg-white/5 hover:bg-white/10 px-5 rounded-xl transition-all shadow-sm">
+         <div class="flex items-center gap-5">
+           <div class="w-14 h-14 rounded-full flex flex-col items-center justify-center font-bold" 
+                [ngClass]="tr.status === 'PENDING' ? 'bg-neon-gold/10 text-neon-gold border border-neon-gold/30' : (tr.isPositive ? 'bg-neon-green/10 text-neon-green border border-neon-green/30' : 'bg-neon-red/10 text-neon-red border border-neon-red/30')">
+             <span *ngIf="tr.status === 'PENDING'" class="text-2xl">⏳</span>
+             <span *ngIf="tr.status !== 'PENDING'" class="text-2xl">{{ tr.isPositive ? '⬇' : '⬆' }}</span>
+           </div>
+           <div>
+             <p class="text-slate-800 dark:text-white text-xl font-bold flex items-center gap-3 tracking-tight">
+               {{ tr.type }}
+               <span *ngIf="tr.status === 'PENDING'" class="bg-black border border-neon-gold text-neon-gold text-xs font-black px-2 py-0.5 rounded shadow-[0_0_8px_rgba(245,158,11,0.4)] animate-pulse">Onay Bekliyor</span>
+             </p>
+             <p class="text-slate-500 dark:text-gray-400 text-sm font-mono mt-1 pt-1">{{ tr.date }}</p>
+           </div>
+         </div>
+         <div class="font-extrabold text-3xl tracking-tighter" 
+           [ngClass]="tr.status === 'PENDING' ? 'text-neon-gold/80 line-through decoration-neon-gold/50 decoration-[3px]' : (tr.isPositive ? 'text-neon-green' : 'text-slate-800 dark:text-white')">
+           {{ tr.amount | currency:'TRY':'symbol-narrow':'1.0-0' }}
+         </div>
+       </div>
+    </div>
+  </app-glass-card>
+</div>

@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 dark:bg-space-dark text-slate-800 dark:text-white min-h-screen m-0 p-0 transition-colors duration-500 overflow-x-hidden;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  /* macOS Style Elegance Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-white/10 rounded-full border-[2px] border-transparent bg-clip-padding;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-white/20;
+  }
+  
+  ::selection {
+    @apply bg-neon-green/30 text-neon-green;
+  }
+}
+
+@layer components {
+  /* Apple Vision Pro / macOS tarzı Shiny Top Edge ve Frost Glass Kartları */
+  .glass-panel {
+    @apply bg-white/70 dark:bg-[#0a0a0a]/60 backdrop-blur-xl rounded-[1.5rem] transition-all duration-500 relative;
+    box-shadow: inset 0px 1px 1px rgba(255, 255, 255, 0.4), 0 25px 50px -12px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .glass-panel {
+    box-shadow: inset 0px 1px 1px rgba(255, 255, 255, 0.1), 0 25px 50px -12px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  /* Köşegen (Diagonal) Parlama Efekti */
+  .glass-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 40%);
+    z-index: 0;
+  }
+
+  .dark .glass-panel::after {
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 40%);
+  }
+  
+  .glass-panel-hover {
+    @apply hover:-translate-y-1 hover:shadow-[0_30px_60px_-12px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_30px_60px_-12px_rgba(0,0,0,0.9)] hover:bg-white/90 dark:hover:bg-[#111111]/70;
+  }
+
+  /* Neon Butonlar - Tematik Olarak Light Mode'da da korunacaklar */
+  .neon-btn-primary {
+    @apply bg-neon-green/10 dark:bg-neon-green/20 text-neon-green border border-neon-green/50 rounded-lg px-4 py-2 hover:bg-neon-green hover:text-white dark:hover:bg-neon-green/30 dark:hover:text-neon-green hover:shadow-neon-green-glow transition-all duration-300;
+  }
+
+  .neon-btn-danger {
+    @apply bg-neon-red/10 dark:bg-neon-red/20 text-neon-red border border-neon-red/50 rounded-lg px-4 py-2 hover:bg-neon-red hover:text-white dark:hover:bg-neon-red/30 dark:hover:text-neon-red hover:shadow-neon-red-glow transition-all duration-300;
+  }
+
+  .neon-btn-warning {
+    @apply bg-neon-gold/10 dark:bg-neon-gold/20 text-neon-gold border border-neon-gold/50 rounded-lg px-4 py-2 hover:bg-neon-gold hover:text-white dark:hover:bg-neon-gold/30 dark:hover:text-neon-gold hover:shadow-neon-gold-glow transition-all duration-300;
+  }
+}
+
+/* Linear & Mesh Background Animations */
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}

@@ -1,0 +1,22 @@
+<div class="max-w-4xl mx-auto space-y-6">
+  <h2 class="text-2xl font-bold text-slate-800 dark:text-white mb-6">Zimmetli Ekipmanlarım</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <app-glass-card *ngFor="let item of items">
+      <div class="flex flex-col h-full space-y-4">
+        <div class="w-12 h-12 rounded-lg bg-neon-gold/20 text-neon-gold flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+          </svg>
+        </div>
+        <div class="flex-grow">
+          <h3 class="text-slate-800 dark:text-white font-bold text-lg leading-tight">{{ item.name }}</h3>
+          <p class="text-slate-500 dark:text-gray-400 text-sm mt-1">Kod: <span class="text-slate-800 dark:text-white font-mono bg-white/60 dark:bg-white/5 px-2 py-0.5 rounded">{{ item.code }}</span></p>
+        </div>
+        <div class="border-t border-gray-200 dark:border-white/5 pt-3">
+          <p class="text-xs text-slate-400 dark:text-gray-500">Zimmet Tarihi:</p>
+          <p class="text-sm text-slate-600 dark:text-gray-300 font-medium">{{ item.assignedAt }}</p>
+        </div>
+      </div>
+    </app-glass-card>
+  </div>
+</div>

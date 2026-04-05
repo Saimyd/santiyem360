@@ -1,0 +1,99 @@
+<div class="max-w-6xl mx-auto space-y-8 animate-fade-in-up mt-4">
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 border-b border-gray-300 dark:border-white/10 pb-4 gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-800 dark:text-white tracking-tight">Ekipman ve Envanter Merkezi</h1>
+      <p class="text-slate-500 dark:text-gray-400 mt-1">Şantiye takım, avadanlık stoku ve personelin elindeki aktif zimmetler.</p>
+    </div>
+    <div class="w-48">
+      <app-neon-button variant="warning" [fullWidth]="true" (onClick)="showAssignForm = !showAssignForm">
+        {{ showAssignForm ? 'Listeye Dön' : 'Yeni Zimmet Verme' }}
+      </app-neon-button>
+    </div>
+  </div>
+  
+  <div *ngIf="showAssignForm" class="mb-6 animate-fade-in-up">
+    <app-glass-card>
+      <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-gray-300 dark:border-white/10 pb-2">Ekipman Seç ve Zimmetle</h3>
+      <form (ngSubmit)="assignEquipment()" class="grid grid-cols-1 md:grid-cols-3 gap-6 p-2">
+        <div>
+           <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold tracking-widest">Çalışan Personel</label>
+           <select [(ngModel)]="newAssign.userId" name="user" class="w-full mt-2 px-3 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white" required>
+             <option value="" disabled selected>Personel Seçiniz...</option>
+             <option value="Ahmet Yılmaz">Ahmet Yılmaz</option>
+             <option value="Mehmet Demir">Mehmet Demir</option>
+             <option value="Hasan Çelik">Hasan Çelik</option>
+           </select>
+        </div>
+        <div>
+           <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold tracking-widest">Envanter Cihazı</label>
+           <select [(ngModel)]="newAssign.eqId" name="eq" class="w-full mt-2 px-3 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white" required>
+             <option value="" disabled selected>Alet Seçiniz...</option>
+             <option *ngFor="let eq of inventory" [value]="eq.id" [disabled]="eq.available === 0">
+               {{ eq.name }} (Stok: {{ eq.available }}/{{ eq.total }})
+             </option>
+           </select>
+        </div>
+        <div class="flex items-end">
+           <button type="submit" class="w-full py-3 bg-neon-gold text-white dark:text-black uppercase tracking-widest font-bold rounded-lg shadow-neon-gold-glow hover:bg-yellow-400 transition-all">
+             Zimmet Fişini Kes
+           </button>
+        </div>
+      </form>
+    </app-glass-card>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Envanter Listesi -->
+    <app-glass-card>
+      <div class="h-full flex flex-col p-2">
+        <h2 class="text-lg font-bold text-slate-800 dark:text-white mb-5 border-b border-gray-300 dark:border-white/10 pb-3 uppercase tracking-wider flex items-center gap-2">
+          <svg class="w-5 h-5 text-slate-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" /></svg>
+          Depo Genel Envanteri
+        </h2>
+        <div class="overflow-y-auto max-h-96 pr-2 space-y-3">
+          <div *ngFor="let eq of inventory" class="p-4 rounded-xl border border-gray-200 dark:border-white/5 bg-white/60 dark:bg-white/5 flex justify-between items-center transition-all hover:bg-white/10">
+            <div>
+              <p class="text-slate-800 dark:text-white font-bold text-lg leading-none">{{ eq.name }}</p>
+              <p class="text-xs text-slate-500 dark:text-gray-400 font-mono mt-1">{{ eq.id }} &bull; {{ eq.category }}</p>
+            </div>
+            <div class="text-center rounded-lg px-4 py-2 border shadow-inner" [ngClass]="eq.available > 0 ? 'bg-black/30 border-neon-green/20' : 'bg-neon-red/10 border-neon-red/30'">
+              <p class="text-[10px] uppercase font-bold tracking-widest text-slate-500 dark:text-gray-400 mb-1">Stokta</p>
+              <p class="text-2xl font-black leading-none" [ngClass]="eq.available > 0 ? 'text-neon-green' : 'text-neon-red'">{{ eq.available }}<span class="text-xs font-medium text-slate-400 dark:text-gray-500">/{{eq.total}}</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </app-glass-card>
+
+    <!-- Aktif Zimmetler -->
+    <app-glass-card>
+      <div class="h-full flex flex-col p-2">
+        <h2 class="text-lg font-bold text-slate-800 dark:text-white mb-5 border-b border-gray-300 dark:border-white/10 pb-3 uppercase tracking-wider flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-neon-red animate-pulse"></span> Anlık Sahada Olanlar
+        </h2>
+        <div class="overflow-y-auto max-h-96 pr-2 space-y-3">
+          <ng-container *ngFor="let a of assignments">
+           <div *ngIf="a.status === 'ACTIVE'" class="p-4 rounded-xl border border-gray-200 dark:border-white/5 bg-white/60 dark:bg-white/5 transition-all group overflow-hidden relative">
+            <div class="absolute inset-0 bg-gradient-to-r from-neon-gold/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div class="relative z-10">
+              <div class="flex justify-between items-start mb-2">
+                <div>
+                  <p class="text-slate-800 dark:text-white text-lg font-extrabold">{{ a.user }}</p>
+                  <p class="text-sm font-semibold text-neon-gold mt-0.5">{{ a.eqName }} <span class="text-slate-400 dark:text-gray-500 font-mono text-xs">({{ a.eqCode }})</span></p>
+                </div>
+                <button (click)="returnEquipment(a)" class="px-4 py-1.5 bg-transparent border border-gray-600 text-slate-500 dark:text-gray-400 text-xs font-bold rounded-lg hover:bg-neon-green/20 hover:text-neon-green hover:border-neon-green/50 transition-all">
+                  Rafa Kaldır (İade)
+                </button>
+              </div>
+              <p class="text-xs text-slate-400 dark:text-gray-500 font-mono flex items-center gap-1 mt-2">
+                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Çıkış Tarihi: {{ a.date }}
+              </p>
+            </div>
+           </div>
+          </ng-container>
+        </div>
+      </div>
+    </app-glass-card>
+  </div>
+</div>

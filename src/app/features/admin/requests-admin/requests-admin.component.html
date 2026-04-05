@@ -1,0 +1,82 @@
+<div class="max-w-7xl mx-auto space-y-8 animate-fade-in-up mt-4 pb-12">
+    <div class="border-b border-gray-300 dark:border-white/10 pb-6 mb-8 text-center sm:text-left">
+        <h1 class="text-3xl font-black text-slate-800 dark:text-white tracking-tighter flex items-center justify-center sm:justify-start gap-3">
+            <span class="text-neon-green text-4xl">✅</span> Onay Masası (Talepler & İSG)
+        </h1>
+        <p class="text-slate-500 dark:text-gray-400 mt-2 font-medium tracking-wide">Sahadan gelen izin isteklerini, malzeme siparişlerini veya acil İSG ihbarlarını değerlendirin.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap gap-4 mb-4 justify-center sm:justify-start">
+      <button (click)="setTab('leaves')" class="px-6 py-3 rounded-full font-black uppercase tracking-widest text-xs transition-all ring-1 ring-inset" [ngClass]="activeTab === 'leaves' ? 'bg-neon-green/20 text-neon-green ring-neon-green/50 shadow-neon-green-glow' : 'bg-transparent text-slate-400 dark:text-gray-500 ring-white/10 hover:text-slate-800 dark:text-white'">🗓️ Personel İzin Talepleri</button>
+      <button (click)="setTab('materials')" class="px-6 py-3 rounded-full font-black uppercase tracking-widest text-xs transition-all ring-1 ring-inset" [ngClass]="activeTab === 'materials' ? 'bg-neon-gold/20 text-neon-gold ring-neon-gold/50 shadow-neon-gold-glow' : 'bg-transparent text-slate-400 dark:text-gray-500 ring-white/10 hover:text-slate-800 dark:text-white'">📦 Malzeme Siparişleri</button>
+      <button (click)="setTab('isg')" class="px-6 py-3 rounded-full font-black uppercase tracking-widest text-xs transition-all ring-1 ring-inset" [ngClass]="activeTab === 'isg' ? 'bg-neon-red/20 text-neon-red ring-neon-red/50 shadow-neon-red-glow' : 'bg-transparent text-slate-400 dark:text-gray-500 ring-white/10 hover:text-slate-800 dark:text-white'">⚠️ İSG Raporları</button>
+    </div>
+
+    <!-- Leaves -->
+    <div *ngIf="activeTab === 'leaves'" class="animate-fade-in-up space-y-4">
+       <app-glass-card *ngFor="let req of leaves">
+          <div class="p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+             <div>
+                <h3 class="text-slate-800 dark:text-white font-bold text-lg">{{ req.user }} <span class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest ml-2 border border-gray-300 dark:border-white/10 py-1 px-2 rounded-full">{{ req.role }}</span></h3>
+                <p class="text-slate-500 dark:text-gray-400 mt-2 text-sm">{{ req.desc }}</p>
+                <p class="text-[10px] text-gray-600 font-mono mt-3">{{ req.date }} İletildi</p>
+             </div>
+             <div class="flex flex-col sm:flex-row items-center gap-3">
+                <span class="text-[9px] uppercase font-bold tracking-widest px-3 py-1.5 rounded border mb-2 sm:mb-0"
+                      [ngClass]="req.status === 'Bekliyor' ? 'text-neon-gold border-neon-gold/30' : (req.status === 'Onaylandı' ? 'text-neon-green border-neon-green/30 bg-neon-green/10' : 'text-neon-red border-neon-red/30 bg-neon-red/10')">
+                    {{ req.status }}
+                </span>
+                <button *ngIf="req.status === 'Bekliyor'" (click)="approve(req)" class="bg-neon-green/20 text-neon-green border border-neon-green/50 hover:bg-neon-green hover:text-white dark:text-black px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">İzni Onayla</button>
+                <button *ngIf="req.status === 'Bekliyor'" (click)="reject(req)" class="bg-gray-800 text-slate-500 dark:text-gray-400 hover:text-slate-800 dark:text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">İptal Et</button>
+             </div>
+          </div>
+       </app-glass-card>
+       <div *ngIf="leaves.length === 0" class="text-center text-slate-400 dark:text-gray-500 py-6 border border-dashed border-gray-300 dark:border-white/10 rounded-lg text-xs font-bold uppercase">Kayıt Bulunamadı.</div>
+    </div>
+
+    <!-- Materials -->
+    <div *ngIf="activeTab === 'materials'" class="animate-fade-in-up space-y-4">
+       <app-glass-card *ngFor="let req of materials">
+          <div class="p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-l-4" [ngClass]="req.urgency === 'Acil' ? 'border-neon-red bg-neon-red/5' : 'border-neon-gold bg-neon-gold/5'">
+             <div>
+                <h3 class="text-slate-800 dark:text-white font-bold text-lg mb-2">{{ req.item }} <span class="text-[9px] bg-white/10 px-2 py-0.5 rounded border border-gray-200 dark:border-white/5 text-slate-600 dark:text-gray-300 ml-2 uppercase tracking-widest">{{ req.location }} Varıcak</span></h3>
+                <p class="text-slate-500 dark:text-gray-400 text-sm">Talep Eden Kişi/Ekip: <span class="text-neon-gold font-bold">{{ req.user }}</span></p>
+                <p class="text-[10px] text-gray-600 font-mono mt-3">{{ req.date }} İşlendi</p>
+             </div>
+             <div class="flex items-center gap-3">
+                <span class="text-[9px] uppercase font-bold tracking-widest px-2 py-1 rounded border mr-2"
+                      [ngClass]="req.status === 'Bekliyor' ? 'text-neon-gold border-neon-gold/30' : (req.status === 'Onaylandı' ? 'text-neon-green border-neon-green/30 bg-neon-green/10' : 'text-neon-red border-neon-red/30 bg-neon-red/10')">
+                    {{ req.status }}
+                </span>
+                <button *ngIf="req.status === 'Bekliyor'" (click)="approve(req)" class="bg-neon-gold/20 text-neon-gold border border-neon-gold/50 hover:bg-neon-gold hover:text-white dark:text-black px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">Şipariş Geç / Temin Et</button>
+             </div>
+          </div>
+       </app-glass-card>
+    </div>
+
+    <!-- ISG Dangers -->
+    <div *ngIf="activeTab === 'isg'" class="animate-fade-in-up space-y-4">
+       <app-glass-card *ngFor="let req of isg">
+          <div class="p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-l-4 border-neon-red bg-neon-red/5 relative overflow-hidden">
+             <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20 pointer-events-none"></div>
+             <div class="flex-grow z-10">
+                <h3 class="text-slate-800 dark:text-white font-bold text-lg flex items-center gap-2">
+                   {{ req.type }}
+                   <span *ngIf="req.hasPhoto" class="text-[9px] bg-neon-red text-slate-800 dark:text-white uppercase tracking-widest px-2 py-0.5 rounded font-black shadow-neon-red-glow/50 border border-neon-red/50">📸 Kanıt Var</span>
+                </h3>
+                <p class="text-neon-red font-bold text-xs uppercase tracking-widest mt-1 mb-2">{{ req.location }}</p>
+                <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed p-3 bg-white/50 dark:bg-black/40 border border-neon-red/20 rounded-lg inline-block font-medium">"{{ req.desc }}"</p>
+                <p class="text-[10px] text-slate-400 dark:text-gray-500 font-mono mt-3 border-t border-gray-200 dark:border-white/5 pt-2">Olay Bildiren: {{ req.user }} &mdash; {{ req.date }}</p>
+             </div>
+             <div class="flex flex-col items-end gap-3 min-w-[150px] z-10 mt-4 md:mt-0">
+                <span class="text-[9px] uppercase font-black tracking-widest px-3 py-1.5 rounded border w-full text-center"
+                      [ngClass]="req.status === 'Bekliyor' ? 'text-white dark:text-black bg-neon-red border-neon-red animate-pulse' : 'text-slate-400 dark:text-gray-500 border-gray-600 bg-black/50'">
+                    {{ req.status === 'Bekliyor' ? 'MÜDAHALE BEKLİYOR' : 'KAPATILDI (ÇÖZÜLDÜ)' }}
+                </span>
+                <button *ngIf="req.status === 'Bekliyor'" (click)="approve(req)" class="w-full bg-neon-red text-slate-800 dark:text-white hover:bg-neon-red/80 px-4 py-3 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all shadow-[0_0_15px_rgba(239,68,68,0.5)]">Olayı Çöz / Kapat</button>
+             </div>
+          </div>
+       </app-glass-card>
+    </div>
+</div>

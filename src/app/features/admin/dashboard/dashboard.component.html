@@ -1,0 +1,110 @@
+<div class="space-y-8 animate-fade-in-up">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-800 dark:text-white tracking-tight">Finans ve Özet Paneli</h1>
+      <p class="text-slate-500 dark:text-gray-400 mt-1">Şantiye personeli, finansal akış ve zimmetlerin anlık takibi.</p>
+    </div>
+  </div>
+  
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div *ngFor="let stat of stats" class="relative group">
+      <!-- Neon Glow Arkası (Sadece Dark mode'da gözükmesi çok şık olur, ama light modede de soft shadow yapar) -->
+      <div class="absolute -inset-0.5 bg-gradient-to-r from-neon-gold to-neon-green rounded-[1.25rem] blur opacity-10 group-hover:opacity-30 dark:opacity-20 dark:group-hover:opacity-60 transition duration-500 animate-pulse"></div>
+      
+      <app-glass-card class="relative flex-1 block">
+        <div class="flex items-center space-x-4 p-3 relative z-10">
+          <div class="h-16 w-16 rounded-2xl flex items-center justify-center shadow-inner relative overflow-hidden group-hover:scale-110 transition-transform duration-500 border border-gray-200 dark:border-white/5" [ngClass]="stat.iconClass">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 relative z-10 drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-slate-500 dark:text-gray-400 text-[10px] font-black uppercase tracking-[0.2em] mb-0.5 group-hover:text-neon-gold transition-colors">{{ stat.label }}</p>
+            <h3 class="text-3xl font-black text-slate-800 dark:text-white tracking-tighter">{{ stat.value }}</h3>
+          </div>
+        </div>
+      </app-glass-card>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Avans Onay Merkezi -->
+    <app-glass-card>
+      <div class="p-2 h-full flex flex-col">
+        <h2 class="text-xl font-bold text-slate-800 dark:text-white mb-6 border-b border-gray-300 dark:border-white/10 pb-3 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-neon-red animate-pulse"></span> Avans Onay Merkezi
+        </h2>
+        
+        <div class="space-y-3 flex-grow overflow-y-auto">
+          <div *ngIf="advanceRequests.length === 0" class="text-center text-slate-400 dark:text-gray-500 py-10">
+            Bekleyen talep bulunmuyor.
+          </div>
+          
+          <div *ngFor="let req of advanceRequests" class="bg-white/60 dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-xl p-4 transition-all hover:bg-white/10">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h4 class="text-slate-800 dark:text-white font-bold text-lg">{{ req.user }}</h4>
+                <p class="text-slate-500 dark:text-gray-400 text-sm">Açıklama: {{ req.reason }}</p>
+              </div>
+              <div class="text-neon-gold font-extrabold text-xl">{{ req.amount }} ₺</div>
+            </div>
+            <div class="flex gap-3">
+              <button (click)="approveAdvance(req.id)" class="flex-1 py-2 bg-neon-green/20 text-neon-green border border-neon-green/40 hover:bg-neon-green/30 rounded-lg text-sm font-bold transition-colors">Onayla (Bakiyeden Düş)</button>
+              <button (click)="rejectAdvance(req.id)" class="flex-1 py-2 bg-neon-red/20 text-neon-red border border-neon-red/40 hover:bg-neon-red/30 rounded-lg text-sm font-bold transition-colors">Reddet</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </app-glass-card>
+
+    <!-- Recent Activity -->
+    <app-glass-card>
+      <div class="p-2 h-full flex flex-col">
+        <h2 class="text-xl font-bold text-slate-800 dark:text-white mb-6 border-b border-gray-300 dark:border-white/10 pb-3 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-gray-400"></span> Geçmiş Hareketler
+        </h2>
+        <div class="space-y-4">
+          <div *ngFor="let act of activities" class="flex items-center justify-between p-4 bg-white/60 dark:bg-white/5 hover:bg-white/10 border border-gray-200 dark:border-white/5 rounded-xl transition-all cursor-pointer">
+            <div class="flex flex-col">
+              <span class="text-slate-800 dark:text-white text-lg font-semibold">{{ act.user }}</span>
+              <span class="text-slate-500 dark:text-gray-400 text-sm">{{ act.action }}</span>
+            </div>
+            <span class="text-slate-400 dark:text-gray-500 text-xs font-mono bg-black/30 px-3 py-1 rounded-full border border-gray-200 dark:border-white/5">{{ act.time }}</span>
+          </div>
+        </div>
+      </div>
+    </app-glass-card>
+    
+    <!-- YENİ EKLENEN: Şikayet ve Bildirim Kutusu -->
+    <div class="col-span-1 lg:col-span-2 mt-4">
+      <app-glass-card>
+        <div class="p-4 h-full flex flex-col">
+          <h2 class="text-xl font-bold text-slate-800 dark:text-white mb-6 border-b border-gray-300 dark:border-white/10 pb-3 flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-neon-gold animate-pulse"></span> Gelen Personel Bildirim / Şikayet Kutusu
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div *ngFor="let c of complaints" class="bg-black/30 border border-gray-300 dark:border-white/10 rounded-xl p-5 hover:border-white/30 transition-all shadow-inner">
+              <div class="flex justify-between items-start border-b border-gray-200 dark:border-white/5 pb-3 mb-3">
+                 <span class="text-neon-gold font-bold uppercase tracking-wider text-sm">{{ c.subject }}</span>
+                 <span class="text-xs text-slate-400 dark:text-gray-500 font-mono">{{ c.date }}</span>
+              </div>
+              <p class="text-slate-600 dark:text-gray-300 text-sm mb-4 leading-relaxed tracking-wide">"{{ c.message }}"</p>
+              <div *ngIf="c.hasPhoto" class="mb-4 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg p-2 flex items-center justify-between">
+                <p class="text-neon-green text-xs font-bold flex items-center gap-1">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                  Ekli Kanıt İmajı
+                </p>
+                <span class="text-[10px] text-slate-500 dark:text-gray-400 font-mono">{{ c.attachedPhoto }}</span>
+              </div>
+              <p class="text-xs font-bold text-slate-400 dark:text-gray-500 text-right uppercase tracking-wider">&mdash; {{ c.user }}</p>
+            </div>
+            <div *ngIf="complaints.length === 0" class="text-center text-slate-400 dark:text-gray-500 py-6 col-span-2 font-bold uppercase tracking-widest border border-dashed border-gray-300 dark:border-white/10 rounded-xl bg-white/60 dark:bg-white/5">
+               Şu an okunmamış bir bildirim bulunmuyor.
+            </div>
+          </div>
+        </div>
+      </app-glass-card>
+    </div>
+  </div>
+</div>

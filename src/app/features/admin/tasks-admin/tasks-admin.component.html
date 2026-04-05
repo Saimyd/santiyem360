@@ -1,0 +1,119 @@
+<div class="max-w-7xl mx-auto space-y-8 animate-fade-in-up mt-4 pb-12">
+    <div class="border-b border-gray-300 dark:border-white/10 pb-6">
+        <h1 class="text-3xl font-black text-slate-800 dark:text-white tracking-tighter flex items-center gap-3">
+            <span class="text-neon-gold text-4xl">📢</span> İletişim ve Operasyon Merkezi (Görev & Duyuru)
+        </h1>
+        <p class="text-slate-500 dark:text-gray-400 mt-2 font-medium tracking-wide">Tüm şantiye geneline anlık pano anonsu geçin veya iş emirlerini (Görevler) belirli personellere atayıp durumlarını izleyin.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+       
+       <!-- ANNOUNCEMENTS -->
+       <div class="space-y-6">
+          <div class="flex justify-between items-center">
+             <h2 class="text-xl font-bold text-slate-800 dark:text-white uppercase tracking-widest flex items-center gap-2 border-l-4 border-neon-gold pl-3">
+                Şantiye Duyuruları
+             </h2>
+             <button (click)="showAnnForm = !showAnnForm" class="text-xs font-bold uppercase tracking-widest bg-white/60 dark:bg-white/5 border border-white/20 text-slate-800 dark:text-white px-3 py-1.5 rounded-md hover:bg-neon-gold hover:text-white dark:text-black transition-all">
+                {{ showAnnForm ? 'İptal' : '+ Panoya As' }}
+             </button>
+          </div>
+          
+          <div *ngIf="showAnnForm" class="animate-fade-in-up">
+             <app-glass-card>
+                <form (ngSubmit)="addAnn()" class="p-5 flex flex-col gap-4 border border-neon-gold/20 rounded-xl relative overflow-hidden">
+                   <div class="absolute inset-0 bg-neon-gold/5 pointer-events-none"></div>
+                   <div class="relative">
+                     <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Duyuru Başlığı</label>
+                     <input type="text" [(ngModel)]="newAnn.title" name="t" required placeholder="Örn: Araç Girişleri Hakkında" class="w-full px-3 py-2 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white font-bold focus:border-neon-gold focus:outline-none transition-colors">
+                   </div>
+                   <div class="relative">
+                     <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Duyuru İçeriği</label>
+                     <textarea [(ngModel)]="newAnn.content" name="c" required rows="3" placeholder="Herkesin okuyacağı duyuru detayı..." class="w-full px-3 py-2 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white focus:border-neon-gold focus:outline-none transition-colors"></textarea>
+                   </div>
+                   <div class="flex gap-4 items-center justify-between relative mt-2">
+                     <select [(ngModel)]="newAnn.priority" name="p" class="bg-slate-200/50 dark:bg-black/60 border border-gray-300 dark:border-white/10 text-xs text-slate-800 dark:text-white font-bold rounded-md py-2 px-3 focus:outline-none hover:border-white/30">
+                        <option value="Normal">🟢 Normal Öncelik</option>
+                        <option value="Yüksek">🔴 Kritik / Yüksek Dikkat</option>
+                     </select>
+                     <button type="submit" class="bg-neon-gold text-white dark:text-black text-[11px] font-black uppercase tracking-widest px-6 py-2.5 rounded-lg shadow-md hover:shadow-neon-gold-glow transition-all">Panoya As</button>
+                   </div>
+                </form>
+             </app-glass-card>
+          </div>
+
+          <div class="space-y-4">
+             <app-glass-card *ngFor="let ann of announcements">
+               <div class="p-5 border-l-[3px]" [ngClass]="ann.priority === 'Yüksek' ? 'border-neon-red bg-neon-red/5' : 'border-blue-400 bg-white/60 dark:bg-white/5'">
+                   <div class="flex justify-between items-start mb-3">
+                       <h3 class="font-black text-slate-800 dark:text-white text-lg tracking-tight">{{ ann.title }}</h3>
+                       <span class="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded border" 
+                             [ngClass]="ann.priority === 'Yüksek' ? 'text-neon-red border-neon-red/50 bg-neon-red/10 animate-pulse' : 'text-blue-400 border-blue-400/50 bg-blue-400/10'">
+                          {{ ann.priority }}
+                       </span>
+                   </div>
+                   <p class="text-sm text-slate-600 dark:text-gray-300 leading-relaxed font-medium">{{ ann.content }}</p>
+                   <p class="text-right text-[10px] text-slate-400 dark:text-gray-500 font-mono mt-4 uppercase tracking-widest border-t border-gray-300 dark:border-white/10 pt-2">{{ ann.date }} YAYINLANDI</p>
+               </div>
+             </app-glass-card>
+          </div>
+       </div>
+
+       <!-- TASKS -->
+       <div class="space-y-6">
+          <div class="flex justify-between items-center">
+             <h2 class="text-xl font-bold text-slate-800 dark:text-white uppercase tracking-widest flex items-center gap-2 border-l-4 border-neon-green pl-3">
+                Aktif İş Emirleri (Görevler)
+             </h2>
+             <button (click)="showTaskForm = !showTaskForm" class="text-xs font-bold uppercase tracking-widest bg-white/60 dark:bg-white/5 border border-white/20 text-slate-800 dark:text-white px-3 py-1.5 rounded-md hover:bg-neon-green hover:text-white dark:text-black transition-all">
+                {{ showTaskForm ? 'İptal' : '+ Görev Ata' }}
+             </button>
+          </div>
+
+          <div *ngIf="showTaskForm" class="animate-fade-in-up">
+             <app-glass-card>
+                <form (ngSubmit)="addTask()" class="p-5 flex flex-col gap-4 border border-neon-green/20 rounded-xl relative overflow-hidden">
+                   <div class="absolute inset-0 bg-neon-green/5 pointer-events-none"></div>
+                   <div class="relative">
+                     <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Görevli (Kime Atanacak?)</label>
+                     <input type="text" [(ngModel)]="newTask.assignee" name="assignee" required placeholder="Örn: Ahmet (Demirci), Kalıp Ekibi" class="w-full px-3 py-2 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white font-bold focus:border-neon-green focus:outline-none transition-colors">
+                   </div>
+                   <div class="relative">
+                     <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">İş Emri / Açıklama</label>
+                     <textarea [(ngModel)]="newTask.description" name="desc" required rows="2" placeholder="Yapılması istenen görevin detayı..." class="w-full px-3 py-2 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white focus:border-neon-green focus:outline-none transition-colors"></textarea>
+                   </div>
+                   <div class="flex gap-4 items-center justify-between relative mt-2">
+                     <select [(ngModel)]="newTask.priority" name="tp" class="bg-slate-200/50 dark:bg-black/60 border border-gray-300 dark:border-white/10 text-xs text-slate-800 dark:text-white font-bold rounded-md py-2 px-3 focus:outline-none hover:border-white/30">
+                        <option value="Normal">🟢 Olağan Akış</option>
+                        <option value="Kritik">🔴 Acil / Kritik İş</option>
+                     </select>
+                     <button type="submit" class="bg-neon-green text-white dark:text-black text-[11px] font-black uppercase tracking-widest px-6 py-2.5 rounded-lg shadow-md hover:shadow-neon-green-glow transition-all">Görevi İlet</button>
+                   </div>
+                </form>
+             </app-glass-card>
+          </div>
+
+          <div class="space-y-3">
+             <app-glass-card *ngFor="let t of tasks" class="group">
+                <div class="p-3 sm:p-4 flex items-center gap-4 hover:bg-white/60 dark:bg-white/5 transition-colors cursor-default rounded-xl">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-full border bg-black flex flex-col items-center justify-center shadow-inner"
+                         [ngClass]="t.priority === 'Kritik' ? 'border-neon-red/50 shadow-neon-red-glow/20' : 'border-gray-300 dark:border-white/10'">
+                        <span class="text-[8px] text-slate-400 dark:text-gray-500 font-black uppercase tracking-widest">KOD</span>
+                        <span class="text-xs font-mono font-bold" [ngClass]="t.priority === 'Kritik' ? 'text-neon-red' : 'text-slate-800 dark:text-white'">{{ t.id }}</span>
+                    </div>
+                    <div class="flex-grow">
+                       <div class="flex justify-between items-start mb-1">
+                          <h4 class="text-sm font-black text-neon-green tracking-wide">{{ t.assignee }}</h4>
+                          <span class="text-[9px] uppercase font-bold tracking-widest px-1.5 py-0.5 rounded border border-gray-300 dark:border-white/10" 
+                                [ngClass]="t.status === 'Tamamlandı' ? 'text-slate-500 dark:text-gray-400 bg-white/60 dark:bg-white/5' : 'text-white dark:text-black bg-neon-gold border-neon-gold'">
+                              {{ t.status }}
+                          </span>
+                       </div>
+                       <p class="text-xs text-slate-600 dark:text-gray-300 font-medium">{{ t.description }}</p>
+                    </div>
+                </div>
+             </app-glass-card>
+          </div>
+       </div>
+    </div>
+</div>

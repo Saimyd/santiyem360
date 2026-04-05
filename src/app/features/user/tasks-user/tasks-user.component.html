@@ -1,0 +1,54 @@
+<div class="max-w-6xl mx-auto mt-4 pb-12 animate-fade-in-up">
+    <div class="border-b border-gray-300 dark:border-white/10 pb-6 mb-8 text-center sm:text-left">
+       <h1 class="text-3xl font-black text-slate-800 dark:text-white tracking-tighter flex items-center justify-center sm:justify-start gap-3">
+           <span class="text-blue-400 text-4xl">🎯</span> Görevler ve Duyurular
+       </h1>
+       <p class="text-slate-500 dark:text-gray-400 mt-2 font-medium tracking-wide">Yönetimden gelen anonsları takip edin, şahsınıza atanan günlük hedefleri (iş emirlerini) görün.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+       <!-- ANNOUNCEMENTS -->
+       <div class="space-y-4">
+          <h2 class="text-xl font-bold text-slate-800 dark:text-white uppercase tracking-widest flex items-center gap-2 border-l-4 border-neon-gold pl-3 mb-6">
+             Genel Duyuru Panosu
+          </h2>
+          <app-glass-card *ngFor="let ann of announcements">
+               <div class="p-5 border-l-[3px]" [ngClass]="ann.priority === 'Yüksek' ? 'border-neon-red bg-neon-red/5' : 'border-blue-400 bg-white/60 dark:bg-white/5'">
+                   <div class="flex justify-between items-start mb-3">
+                       <h3 class="font-black text-slate-800 dark:text-white text-lg tracking-tight">{{ ann.title }}</h3>
+                       <span class="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded border" 
+                             [ngClass]="ann.priority === 'Yüksek' ? 'text-neon-red border-neon-red/50 bg-neon-red/10 animate-pulse' : 'text-blue-400 border-blue-400/50 bg-blue-400/10'">
+                          {{ ann.priority }}
+                       </span>
+                   </div>
+                   <p class="text-sm text-slate-600 dark:text-gray-300 leading-relaxed font-medium">{{ ann.content }}</p>
+                   <p class="text-right text-[10px] text-slate-400 dark:text-gray-500 font-mono mt-4 uppercase tracking-widest border-t border-gray-300 dark:border-white/10 pt-2">{{ ann.date }}</p>
+               </div>
+          </app-glass-card>
+       </div>
+
+       <!-- MY ASSIGNED TASKS -->
+       <div class="space-y-4">
+          <h2 class="text-xl font-bold text-slate-800 dark:text-white uppercase tracking-widest flex items-center gap-2 border-l-4 border-neon-green pl-3 mb-6">
+             Bugünkü İş Emirlerim
+          </h2>
+          <app-glass-card *ngFor="let t of myTasks" class="group">
+             <div class="p-5 flex flex-col gap-3 hover:bg-white/60 dark:bg-white/5 transition-colors cursor-default rounded-xl">
+                 <div class="flex justify-between items-center pb-2 border-b border-gray-300 dark:border-white/10">
+                     <span class="text-xs font-mono font-bold text-slate-600 dark:text-gray-300">İş Kodu: {{ t.id }}</span>
+                     <span class="text-[9px] uppercase font-bold tracking-widest px-2 py-1 rounded" 
+                           [ngClass]="t.status === 'Tamamlandı' ? 'text-slate-500 dark:text-gray-400 bg-white/60 dark:bg-white/5 border border-gray-300 dark:border-white/10' : 'text-white dark:text-black bg-neon-green'">
+                         {{ t.status }}
+                     </span>
+                 </div>
+                 <p class="text-slate-800 dark:text-white text-sm font-bold tracking-wide">{{ t.description }}</p>
+                 <div class="flex justify-between items-center mt-2">
+                     <span class="text-[10px] uppercase font-bold tracking-widest" [ngClass]="t.priority === 'Kritik' ? 'text-neon-red' : 'text-slate-500 dark:text-gray-400 bg-black/50 px-2 py-1 rounded border border-gray-200 dark:border-white/5'">Öncelik: {{ t.priority }}</span>
+                     <button *ngIf="t.status !== 'Tamamlandı'" (click)="completeTask(t)" class="bg-black/50 border border-neon-green/30 text-neon-green px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest hover:bg-neon-green hover:text-white dark:text-black transition-all">İşi Bitir</button>
+                 </div>
+             </div>
+          </app-glass-card>
+       </div>
+    </div>
+</div>

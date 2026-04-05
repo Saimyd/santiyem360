@@ -1,0 +1,136 @@
+<div class="max-w-6xl mx-auto mt-4 pb-12 animate-fade-in-up">
+   <div class="border-b border-gray-300 dark:border-white/10 pb-6 mb-8 text-center sm:text-left">
+       <h1 class="text-3xl font-black text-slate-800 dark:text-white tracking-tighter flex items-center justify-center sm:justify-start gap-3">
+           <span class="text-neon-gold text-4xl">📨</span> Talep / İzin Merkezi
+       </h1>
+       <p class="text-slate-500 dark:text-gray-400 mt-2 font-medium tracking-wide">Yönetime malzeme istekleri, izin talepleri veya sahadaki İSG tehlike bildirimlerini (görsel destekli) iletin.</p>
+   </div>
+
+   <div class="flex flex-wrap gap-4 mb-8 justify-center sm:justify-start">
+      <button (click)="setTab('leave')" class="px-6 py-3 rounded-full font-black uppercase tracking-widest text-xs transition-all ring-1 ring-inset" [ngClass]="activeTab === 'leave' ? 'bg-neon-green/20 text-neon-green ring-neon-green/50 shadow-neon-green-glow' : 'bg-transparent text-slate-400 dark:text-gray-500 ring-white/10 hover:text-slate-800 dark:text-white'">🗓️ Yeni İzin Talebi</button>
+      <button (click)="setTab('material')" class="px-6 py-3 rounded-full font-black uppercase tracking-widest text-xs transition-all ring-1 ring-inset" [ngClass]="activeTab === 'material' ? 'bg-neon-gold/20 text-neon-gold ring-neon-gold/50 shadow-neon-gold-glow' : 'bg-transparent text-slate-400 dark:text-gray-500 ring-white/10 hover:text-slate-800 dark:text-white'">📦 Malzeme Onayı / İsteği</button>
+      <button (click)="setTab('isg')" class="px-6 py-3 rounded-full font-black uppercase tracking-widest text-xs transition-all ring-1 ring-inset" [ngClass]="activeTab === 'isg' ? 'bg-neon-red/20 text-neon-red ring-neon-red/50 shadow-neon-red-glow' : 'bg-transparent text-slate-400 dark:text-gray-500 ring-white/10 hover:text-slate-800 dark:text-white'">⚠️ İSG Tehlike / Kaza Bildirim</button>
+   </div>
+
+   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <div class="lg:col-span-2 relative min-h-[400px]">
+         <!-- LEAVE FORM -->
+         <app-glass-card *ngIf="activeTab === 'leave'" class="animate-fade-in-up w-full absolute top-0 left-0">
+            <h2 class="text-lg font-black text-neon-green p-5 border-b border-gray-200 dark:border-white/5 uppercase tracking-widest bg-white/60 dark:bg-white/5 rounded-t-xl">İzin Talep Formu</h2>
+            <form (ngSubmit)="submitLeave()" class="p-5 flex flex-col gap-4">
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Başlangıç Tarihi</label>
+                    <input type="date" [(ngModel)]="leaveModel.startDate" name="sd" required class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white font-bold focus:border-neon-green focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Süre (Gün)</label>
+                    <input type="number" [(ngModel)]="leaveModel.days" name="days" required class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white font-bold focus:border-neon-green focus:outline-none">
+                  </div>
+                </div>
+                <div>
+                   <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Mazeret / Gerekçe</label>
+                   <textarea [(ngModel)]="leaveModel.reason" name="r" required rows="3" class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white focus:border-neon-green focus:outline-none"></textarea>
+                </div>
+                <div class="text-right mt-2">
+                   <button type="submit" class="bg-neon-green text-white dark:text-black font-black uppercase tracking-widest px-8 py-3 rounded-xl shadow-md hover:shadow-neon-green-glow transition-all">İzni Gönder</button>
+                </div>
+            </form>
+         </app-glass-card>
+
+         <!-- MATERIAL FORM -->
+         <app-glass-card *ngIf="activeTab === 'material'" class="animate-fade-in-up w-full absolute top-0 left-0">
+            <h2 class="text-lg font-black text-neon-gold p-5 border-b border-gray-200 dark:border-white/5 uppercase tracking-widest bg-white/60 dark:bg-white/5 rounded-t-xl">Malzeme Temini Formu</h2>
+            <form (ngSubmit)="submitMaterial()" class="p-5 flex flex-col gap-4">
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Malzeme Cinsi</label>
+                    <input type="text" [(ngModel)]="materialModel.itemName" name="in" required class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white font-bold focus:border-neon-gold focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Miktar / Birim (Adet)</label>
+                    <input type="number" [(ngModel)]="materialModel.quantity" name="mq" required class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white font-bold focus:border-neon-gold focus:outline-none">
+                  </div>
+                </div>
+                <div>
+                   <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Kullanılacak Yer (Saha İçi Konum)</label>
+                   <input type="text" [(ngModel)]="materialModel.location" name="loc" required class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white focus:border-neon-gold focus:outline-none">
+                </div>
+                <div class="border border-dashed border-white/20 p-4 rounded-xl relative">
+                   <label class="text-[10px] text-slate-500 dark:text-gray-400 font-bold uppercase tracking-widest block mb-2">Örnek Ürün veya Çizim (Opsiyonel)</label>
+                   <input type="file" accept="image/*" (change)="onFileSelected($event, 'material')" class="w-full text-xs text-slate-800 dark:text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-white/10 file:font-black">
+                   <p *ngIf="materialModel.photo" class="text-xs text-neon-green mt-2 font-mono">✅ {{materialModel.photo}}</p>
+                </div>
+                <div class="flex items-center justify-between mt-2">
+                   <select [(ngModel)]="materialModel.urgency" name="urg" class="bg-slate-200/50 dark:bg-black/60 border border-gray-300 dark:border-white/10 text-xs text-neon-gold font-bold uppercase tracking-widest rounded-lg py-3 px-4 focus:outline-none">
+                      <option value="Normal">Normal Teslimat</option>
+                      <option value="Acil">Acil (İş Durdu - Bekleniyor)</option>
+                   </select>
+                   <button type="submit" class="bg-neon-gold text-white dark:text-black font-black uppercase tracking-widest px-8 py-3 rounded-xl shadow-md hover:shadow-neon-gold-glow transition-all">Onay Merkezine İlet</button>
+                </div>
+            </form>
+         </app-glass-card>
+
+         <!-- ISG DANGER FORM -->
+         <app-glass-card *ngIf="activeTab === 'isg'" class="animate-fade-in-up w-full absolute top-0 left-0 border border-neon-red/30">
+            <h2 class="text-lg font-black text-neon-red p-5 border-b border-gray-200 dark:border-white/5 uppercase tracking-widest bg-neon-red/10 rounded-t-xl text-center">🛑 Acil İSG Kanıt Sistemi</h2>
+            <form (ngSubmit)="submitIsg()" class="p-5 flex flex-col gap-4">
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Tehlike Sınıfı</label>
+                    <select [(ngModel)]="isgModel.dangerType" name="dt" required class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white font-bold focus:border-neon-red focus:outline-none">
+                       <option value="">Seçiniz</option>
+                       <option value="Yüksekte Çalışma">Yüksekte Güvenlik Eksik</option>
+                       <option value="Elektrik">Açık Elektrik Çarpma Riski</option>
+                       <option value="Baret/KKD">Eksik KKD Ekipman</option>
+                       <option value="Ramak Kala">Ramak Kala Kaza Raporu</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Olayın Geçtiği Konum</label>
+                    <input type="text" [(ngModel)]="isgModel.location" name="iloc" required class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white font-bold focus:border-neon-red focus:outline-none">
+                  </div>
+                </div>
+                <div>
+                   <label class="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1 block">Durum Açıklaması</label>
+                   <textarea [(ngModel)]="isgModel.description" name="idesc" required rows="3" class="w-full px-4 py-3 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white focus:border-neon-red focus:outline-none"></textarea>
+                </div>
+                <div class="border-[3px] border-dashed border-neon-red/40 p-4 rounded-xl bg-neon-red/5">
+                   <label class="text-[10px] text-neon-red font-black uppercase tracking-widest mb-2 block flex items-center gap-2"><span class="text-lg">📸</span> Kanıt Fotoğrafı Ekle (Çok Önemli)</label>
+                   <input type="file" accept="image/capture, image/*" (change)="onFileSelected($event, 'isg')" class="w-full text-xs text-slate-800 dark:text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-neon-red/20 file:text-neon-red file:font-black">
+                   <p *ngIf="isgModel.photo" class="text-xs text-slate-800 dark:text-white mt-3 font-mono bg-black/50 p-2 rounded w-fit inline-block border border-neon-red/30">Olay Kanıtı Eklendi: {{isgModel.photo}}</p>
+                </div>
+                <div class="text-right mt-2">
+                   <button type="submit" class="bg-neon-red text-slate-800 dark:text-white font-black uppercase tracking-widest px-8 py-4 rounded-xl shadow-md shadow-neon-red-glow/50 hover:shadow-neon-red-glow transition-all w-full text-center">Risk İhbarında Bulun</button>
+                </div>
+            </form>
+         </app-glass-card>
+      </div>
+
+      <!-- MY REQUESTS LIST -->
+      <div class="lg:col-span-1">
+         <div class="sticky top-24">
+             <h3 class="text-sm font-black text-slate-500 dark:text-gray-400 uppercase tracking-widest mb-4 border-b border-gray-200 dark:border-white/5 pb-2">Geçmiş Başvurularım</h3>
+             <div class="space-y-3 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+                <app-glass-card *ngFor="let req of myRequests" class="group">
+                  <div class="p-4 border-l-[4px] border-white/20 hover:border-white/50 transition-colors">
+                     <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-bold text-slate-800 dark:text-white text-xs">{{ req.type }}</h4>
+                        <span class="text-[9px] uppercase font-black tracking-widest px-2 py-1 rounded"
+                              [ngClass]="req.status === 'Onaylandı' ? 'text-white dark:text-black bg-neon-green' : 'text-neon-gold bg-neon-gold/10 border border-neon-gold/30'">
+                           {{ req.status }}
+                        </span>
+                     </div>
+                     <p class="text-xs text-slate-600 dark:text-gray-300 leading-relaxed mb-3">{{ req.desc }}</p>
+                     <p class="text-[9px] text-gray-600 font-mono text-right border-t border-gray-200 dark:border-white/5 pt-2 uppercase tracking-widest">{{ req.date }} İşlendi</p>
+                  </div>
+                </app-glass-card>
+                <div *ngIf="myRequests.length === 0" class="text-center text-slate-400 dark:text-gray-500 py-6 border border-dashed border-gray-300 dark:border-white/10 rounded-lg text-xs font-bold uppercase">
+                   Henüz hiçbir kaydınız yok.
+                </div>
+             </div>
+         </div>
+      </div>
+   </div>
+</div>

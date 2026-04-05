@@ -1,0 +1,18 @@
+<div class="min-h-screen flex flex-col bg-slate-50 dark:bg-space-dark relative overflow-hidden transition-colors duration-500">
+  
+  <!-- Dinamik Hareketli Mesh Arka Plan -->
+  <div class="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+    <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-neon-green/30 dark:bg-neon-green/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[100px] opacity-70 animate-blob"></div>
+    <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-neon-gold/30 dark:bg-neon-gold/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[100px] opacity-70 animate-blob animation-delay-2000"></div>
+    <div class="absolute bottom-[-20%] left-[20%] w-[500px] h-[500px] bg-sky-500/30 dark:bg-purple-500/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[100px] opacity-70 animate-blob animation-delay-4000"></div>
+    
+    <!-- Geometrik Vercel Tarzı Izgara (Grid Pattern) -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:14px_24px] pointer-events-none"></div>
+  </div>
+
+  <app-navbar></app-navbar>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10 transition-all duration-300">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,175 @@
+<div class="max-w-6xl mx-auto space-y-6 animate-fade-in-up mt-4">
+  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-gray-300 dark:border-white/10 pb-4 mb-6 gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-800 dark:text-white tracking-tight flex items-center gap-3">
+        Personel ve Yevmiye Yönetimi
+      </h1>
+      <p class="text-slate-500 dark:text-gray-400 mt-1">Personel çalışılan günler, günlük yevmiye atamaları ve yeni hesap açılışı.</p>
+    </div>
+    <div class="w-48">
+      <app-neon-button variant="warning" [fullWidth]="true" (onClick)="showNewPersonnelForm = !showNewPersonnelForm">
+        {{ showNewPersonnelForm ? 'Vazgeç' : '+ Yeni Personel Ekle' }}
+      </app-neon-button>
+    </div>
+  </div>
+
+  <!-- Yeni Personel Ekleme Formu -->
+  <div *ngIf="showNewPersonnelForm" class="mb-6">
+    <app-glass-card>
+      <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-gray-300 dark:border-white/10 pb-2">Sisteme Yeni Çalışan Kaydı</h3>
+      <form (ngSubmit)="savePersonnel()" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-2">
+        <div>
+          <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold">Ad Soyad</label>
+          <input type="text" [(ngModel)]="newP.name" name="name" class="w-full mt-1 px-3 py-2 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white" required>
+        </div>
+        <div>
+          <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold">Görev (Usta, İşçi Vb.)</label>
+          <input type="text" [(ngModel)]="newP.role" name="role" class="w-full mt-1 px-3 py-2 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white" required>
+        </div>
+        <div>
+          <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold">Günlük Yevmiye (TL)</label>
+          <input type="number" [(ngModel)]="newP.dailyWage" name="wage" class="w-full mt-1 px-3 py-2 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white" required>
+        </div>
+        <div>
+          <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold">Giriş E-Postası (Firebase Auth)</label>
+          <input type="email" [(ngModel)]="newP.email" name="email" class="w-full mt-1 px-3 py-2 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white" required>
+        </div>
+        <div>
+          <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold">Giriş Şifresi</label>
+          <input type="password" [(ngModel)]="newP.pass" name="pass" class="w-full mt-1 px-3 py-2 bg-white/50 dark:bg-black/40 border border-gray-300 dark:border-white/10 rounded-lg text-slate-800 dark:text-white" required>
+        </div>
+        <div>
+          <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold text-neon-gold">SGK Statüsü</label>
+          <select [(ngModel)]="newP.sgk" name="sgk" class="w-full mt-1 px-3 py-2 bg-white/50 dark:bg-black/40 border border-neon-gold/50 rounded-lg text-slate-800 dark:text-white" required>
+            <option value="Sigortalı (Aktif)">Sigortalı (Aktif)</option>
+            <option value="Onay Bekliyor">Giriş Onayı Bekliyor</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-slate-500 dark:text-gray-400 uppercase font-bold tracking-widest text-blue-400">İSG Eğitimi/Belgesi</label>
+          <select [(ngModel)]="newP.isg" name="isg" class="w-full mt-1 px-3 py-2 bg-white/50 dark:bg-black/40 border border-blue-400/50 rounded-lg text-slate-800 dark:text-white" required>
+            <option value="Tamamlandı">Sertifika Tamam (Geçerli)</option>
+            <option value="Eksik">Eğitim Bekliyor / Eksik</option>
+          </select>
+        </div>
+        <div class="flex items-end lg:col-span-1">
+          <button type="submit" class="w-full py-2 bg-neon-green/20 text-neon-green border border-neon-green/50 rounded-lg shadow-md hover:bg-neon-green/30 transition-all font-bold">Profili Yarat</button>
+        </div>
+      </form>
+    </app-glass-card>
+  </div>
+  
+  <app-glass-card>
+    <div class="overflow-x-auto w-full">
+      <table class="w-full text-left border-collapse">
+        <!-- ... Puantaj Tablosu (Step 203'te yapılan yapının aynısı) ... -->
+        <thead>
+          <tr class="text-slate-500 dark:text-gray-400 uppercase text-xs tracking-wider border-b border-gray-300 dark:border-white/10">
+            <th class="py-4 px-4 font-semibold">Hesap Bilgileri</th>
+            <th class="py-4 px-4 text-center font-semibold">Durum</th>
+            <th class="py-4 px-4 text-center font-semibold">SGK İzni</th>
+            <th class="py-4 px-4 text-center font-semibold">İSG Statüsü</th>
+            <th class="py-4 px-4 text-center font-semibold">Çalışılan Gün</th>
+            <th class="py-4 px-4 text-right font-semibold">Atanmış Yevmiye</th>
+            <th class="py-4 px-4 text-right font-semibold">Güncel İçerideki Para</th>
+            <th class="py-4 px-4 text-center font-semibold">Hızlı Yevmiye İşle</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5">
+          <tr *ngFor="let p of personnels" class="hover:bg-white/60 dark:bg-white/5 transition-colors group">
+            <td class="py-4 px-4">
+              <div class="font-bold text-slate-800 dark:text-white text-lg group-hover:text-neon-gold transition-colors">{{ p.name }}</div>
+              <div class="flex items-center gap-2 mt-1 mb-1">
+                <div class="text-xs text-slate-400 dark:text-gray-500 font-mono px-2 inline-block bg-white/60 dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded">{{ p.role }}</div>
+                <button (click)="openFile(p)" class="text-[9px] uppercase tracking-widest text-teal-400 border border-teal-400/30 bg-teal-400/10 px-2 py-0.5 rounded hover:bg-teal-400 hover:text-white dark:text-black transition-colors" title="Özlük Arşivini Aç">📁 Kartoteks</button>
+              </div>
+              <p class="text-[10px] text-slate-500 dark:text-gray-400 mt-1">{{ p.email }}</p>
+            </td>
+            <td class="py-4 px-4 text-center">
+              <span class="px-3 py-1 rounded-md text-xs font-bold ring-1 ring-inset" 
+                [ngClass]="p.status === 'Aktif' ? 'bg-neon-green/10 text-neon-green ring-neon-green/30' : 'bg-gray-400/10 text-slate-500 dark:text-gray-400 ring-gray-400/30'">
+                {{ p.status }}
+              </span>
+              <div *ngIf="p.status === 'Aktif'" class="mt-2 flex flex-col gap-1 items-center justify-center">
+                <span class="text-[9px] w-[90px] text-center border rounded border-white/20 p-0.5 shadow-sm transition-colors" [ngClass]="p.shiftPhotoIn ? 'text-neon-green bg-neon-green/10 font-bold' : 'text-slate-400 dark:text-gray-500 bg-white/50 dark:bg-black/40'">GİRİŞ: {{ p.shiftPhotoIn ? '📸 OK' : 'YOK' }}</span>
+                <span class="text-[9px] w-[90px] text-center border rounded border-white/20 p-0.5 shadow-sm transition-colors" [ngClass]="p.shiftPhotoOut ? 'text-neon-red bg-neon-red/10 font-bold' : 'text-slate-400 dark:text-gray-500 bg-white/50 dark:bg-black/40'">ÇIKIŞ: {{ p.shiftPhotoOut ? '📸 OK' : 'YOK' }}</span>
+              </div>
+            </td>
+            <td class="py-4 px-4 text-center">
+              <span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest border border-dashed whitespace-nowrap" 
+                [ngClass]="p.sgk.includes('Sigortalı') ? 'bg-neon-green/10 text-neon-green border-neon-green/50' : 'bg-neon-gold/10 text-neon-gold border-neon-gold/50'">
+                {{ p.sgk }}
+              </span>
+            </td>
+            <td class="py-4 px-4 text-center">
+              <span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest border border-dashed whitespace-nowrap" 
+                [ngClass]="p.isg?.includes('Tamamlandı') ? 'bg-blue-400/10 text-blue-400 border-blue-400/50' : 'bg-neon-red/10 text-neon-red border-neon-red/50'">
+                {{ p.isg || 'Eksik' }}
+              </span>
+            </td>
+            <td class="py-4 px-4 text-center">
+              <div class="bg-black/20 inline-flex flex-col rounded-lg px-4 py-1 border border-gray-200 dark:border-white/5 shadow-inner">
+                <span class="text-xl font-black text-slate-800 dark:text-white tracking-tight">{{ p.workedDays }}</span>
+              </div>
+            </td>
+            <td class="py-4 px-4 text-right">
+              <!-- Inline Editable Daily Wage (Mock) -->
+              <input type="number" [(ngModel)]="p.dailyWage" class="w-24 bg-transparent border-b border-white/20 text-right text-slate-600 dark:text-gray-300 font-medium focus:outline-none focus:border-neon-gold focus:text-neon-gold transition-colors"> ₺
+            </td>
+            <td class="py-4 px-4 text-right">
+              <span class="text-xl font-bold tracking-tight" 
+                [ngClass]="p.balance >= 0 ? 'text-neon-green' : 'text-neon-red'">
+                {{ p.balance | currency:'TRY':'symbol-narrow':'1.0-0' }}
+              </span>
+            </td>
+            <td class="py-4 px-4 flex justify-center items-center">
+              <button (click)="addPuantaj(p)" [disabled]="p.status !== 'Aktif'" class="hover:scale-105 active:scale-95 transition-transform duration-200" title="Bugün için Yevmiye Ekle">
+                <div class="h-10 w-10 flex items-center justify-center rounded-xl bg-neon-green/20 border border-neon-green/50 text-neon-green shadow-neon-green-glow disabled:opacity-30 disabled:cursor-not-allowed">
+                  +
+                </div>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-glass-card>
+
+  <!-- KARTOTEKS MODAL (Sözleşme & Özlük Yönetimi) -->
+  <div *ngIf="selectedFileUser" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-100/80 dark:bg-black/80 backdrop-blur-sm p-4 animate-fade-in-up">
+     <div class="w-full max-w-2xl bg-[#0a0a0a] border border-teal-400/30 sm:rounded-2xl shadow-[0_0_50px_rgba(45,212,191,0.1)] overflow-hidden flex flex-col relative">
+        <button (click)="closeFile()" class="absolute top-4 right-4 text-slate-400 dark:text-gray-500 hover:text-slate-800 dark:text-white bg-white/60 dark:bg-white/5 hover:bg-neon-red/80 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all z-10 border border-gray-300 dark:border-white/10">Kapat ✕</button>
+        <div class="bg-teal-900/20 p-8 border-b border-teal-400/10 relative overflow-hidden">
+           <div class="absolute inset-0 bg-gradient-to-r from-teal-400/5 to-transparent"></div>
+           <h2 class="text-3xl font-black text-slate-800 dark:text-white relative z-10 tracking-tight">{{ selectedFileUser.name }}</h2>
+           <p class="text-teal-400 font-mono text-[10px] bg-white/60 dark:bg-white/5 border border-teal-400/30 px-2 py-0.5 rounded w-fit uppercase tracking-widest mt-2 relative z-10">Özlük Dosyası & Kartoteks Arşivi</p>
+        </div>
+        <div class="p-6 md:p-8 space-y-6">
+           <div class="grid grid-cols-2 gap-4 border-b border-gray-200 dark:border-white/5 pb-6">
+              <div>
+                 <span class="text-[9px] text-slate-400 dark:text-gray-500 uppercase font-black tracking-widest block mb-1">Giriş Belgesi / SGK Fişi</span>
+                 <p class="text-slate-800 dark:text-white text-sm font-medium p-2 bg-white/60 dark:bg-white/5 rounded border border-gray-300 dark:border-white/10 flex items-center gap-2 font-mono">📄 İşe.Giriş.Bildirgesi.pdf</p>
+              </div>
+              <div>
+                 <span class="text-[9px] text-slate-400 dark:text-gray-500 uppercase font-black tracking-widest block mb-1">Kimlik Arşivi Yüklü Mü?</span>
+                 <p class="text-slate-800 dark:text-white text-sm font-medium p-2 bg-white/60 dark:bg-white/5 rounded border border-gray-300 dark:border-white/10 flex items-center gap-2 font-mono">📷 Kimlik_On_Arka.jpg</p>
+              </div>
+           </div>
+           <div>
+              <span class="text-[9px] text-slate-400 dark:text-gray-500 uppercase font-black tracking-widest block mb-1">Hakediş / SGK Sözleşmesi Özeti</span>
+              <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed bg-black/50 p-4 rounded-xl border border-gray-200 dark:border-white/5 font-mono shadow-inner tracking-tight">
+                 "Personel günlük brüt <span class="text-neon-gold">{{ selectedFileUser.dailyWage }} ₺</span> yevmiye rayici ile {{ selectedFileUser.role }} pozisyonunda çalışmak üzere sisteme kayıt edilmiştir. İSG Eğitimi Tamamlanmıştır."
+              </p>
+           </div>
+           <div class="pt-2">
+              <span class="text-[9px] text-slate-400 dark:text-gray-500 uppercase font-black tracking-widest block mb-3">Aksiyoner Personel Belgeleri Yükle</span>
+              <div class="flex flex-wrap gap-3">
+                 <button class="bg-teal-400/10 text-teal-400 border border-teal-400/30 px-5 py-3 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-teal-400 hover:text-white dark:text-black transition-all">Tutanak / Uyarı Ekle</button>
+                 <button class="bg-white/60 dark:bg-white/5 text-slate-600 dark:text-gray-300 border border-gray-300 dark:border-white/10 px-5 py-3 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-white/10 hover:text-slate-800 dark:text-white transition-all">Sözleşme Revizesi Yükle</button>
+                 <button class="bg-neon-red/10 text-neon-red border border-neon-red/30 px-5 py-3 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-neon-red hover:text-slate-800 dark:text-white transition-all ml-auto">İŞTEN ÇIKIŞ VER</button>
+              </div>
+           </div>
+        </div>
+     </div>
+  </div>
+</div>

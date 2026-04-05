@@ -1,0 +1,73 @@
+<nav class="bg-space-darker/80 backdrop-blur-md border-b border-gray-300 dark:border-white/10 sticky top-0 z-50">
+<div *ngIf="!isAuthPage" class="sticky top-0 sm:top-4 z-[100] w-full flex justify-center px-2 sm:px-4 mb-4 sm:mb-8 pt-2 sm:pt-2">
+  <div class="w-full max-w-7xl bg-white/80 dark:bg-[#090909]/70 backdrop-blur-2xl border border-gray-300 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] rounded-2xl sm:rounded-[2rem] flex items-center justify-between px-3 sm:px-8 h-16 sm:h-20 transition-all duration-300">
+    
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-transform hover:scale-105" routerLink="/">
+        <div class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] bg-gradient-to-br from-neon-gold via-yellow-500 to-amber-700 flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.6)] border border-yellow-300/30 overflow-hidden group">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-white dark:text-black drop-shadow-md group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M9 8h2"></path>
+            <path d="M9 12h2"></path>
+            <path d="M9 16h2"></path>
+            <path d="M14 21V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v16"></path>
+            <path d="M14 15l7-7"></path>
+            <path d="M21 8h-4"></path>
+          </svg>
+          <div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
+        <div class="flex flex-col leading-none hidden lg:flex pt-1">
+          <span class="text-slate-800 dark:text-white font-black tracking-tighter text-2xl">ŞANTİYE<span class="text-neon-green font-mono ml-0.5 drop-shadow-[0_0_5px_rgba(16,185,129,0.5)]">360</span></span>
+          <span class="text-[9px] text-slate-500 dark:text-gray-400 font-bold uppercase tracking-widest mt-1">Cloud ERP Platformu</span>
+        </div>
+      </div>
+
+      <!-- Links (Dynamic based on Role) -->
+      <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar justify-center flex-grow mx-2 sm:mx-6">
+        
+        <!-- Admin Links -->
+        <ng-container *ngIf="isAdmin">
+          <a routerLink="/admin/dashboard" routerLinkActive="bg-white/10 text-slate-800 dark:text-white shadow-lg border-white/20" class="group px-3 lg:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap">Panel</a>
+          <a routerLink="/admin/accounting" routerLinkActive="bg-neon-green/20 text-neon-green border-neon-green/30" class="group px-3 lg:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap">Muhasebe</a>
+          <a routerLink="/admin/tasks" routerLinkActive="bg-neon-red/20 text-neon-red border-neon-red/30" class="group px-3 lg:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap">Görevler</a>
+          <a routerLink="/admin/requests" routerLinkActive="bg-purple-500/20 text-purple-400 border-purple-500/30" class="group px-3 lg:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap">Onay Masası</a>
+          <a routerLink="/admin/personnel" routerLinkActive="bg-blue-500/20 text-blue-400 border-blue-500/30" class="group px-3 lg:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap">Personel</a>
+          <a routerLink="/admin/equipment" routerLinkActive="bg-amber-500/20 text-amber-500 border-amber-500/30" class="group px-3 lg:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap hidden lg:block">Ekipman</a>
+        </ng-container>
+        
+        <!-- User Links -->
+        <ng-container *ngIf="isUser">
+          <a routerLink="/user/wallet" routerLinkActive="bg-white/10 text-slate-800 dark:text-white border-white/20" class="group px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap">Cüzdan</a>
+          <a routerLink="/user/tasks" routerLinkActive="bg-yellow-500/20 text-yellow-400 border-yellow-500/30" class="group px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap">Görevlerim</a>
+          <a routerLink="/user/requests" routerLinkActive="bg-purple-500/20 text-purple-400 border-purple-500/30" class="group px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap hidden sm:block">Talepler</a>
+          <a routerLink="/user/documents" routerLinkActive="bg-pink-500/20 text-pink-400 border-pink-500/30" class="group px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap">Arşiv</a>
+          <a routerLink="/user/profile" routerLinkActive="bg-teal-500/20 text-teal-400 border-teal-500/30" class="group px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl text-[9px] sm:text-xs font-black uppercase tracking-widest text-slate-400 dark:text-gray-500 transition-all hover:text-slate-800 dark:text-white border border-transparent hover:bg-white/60 dark:bg-white/5 whitespace-nowrap">Profil</a>
+        </ng-container>
+        
+      </div>
+
+      <!-- Actions Log Out etc -->
+      <div class="flex-shrink-0 flex items-center gap-2 sm:gap-3">
+          
+          <!-- Theme Toggle -->
+          <button (click)="themeService.toggleDarkMode()" class="relative items-center justify-center w-10 h-10 rounded-xl bg-slate-200/50 dark:bg-white/5 border border-gray-300 dark:border-white/10 hover:bg-slate-300/50 dark:hover:bg-white/10 transition-colors text-slate-800 dark:text-white flex">
+            <!-- Moon Icon (When Light Mode is active) -->
+            <svg *ngIf="!themeService.isDarkMode()" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+            <!-- Sun Icon (When Dark Mode is active) -->
+            <svg *ngIf="themeService.isDarkMode()" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-neon-gold drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+          </button>
+
+          <!-- Notification Bell -->
+          <button class="hidden sm:flex relative items-center justify-center w-10 h-10 rounded-xl bg-slate-200/50 dark:bg-white/5 border border-gray-300 dark:border-white/10 hover:bg-slate-300/50 dark:hover:bg-white/10 transition-colors text-slate-800 dark:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+            <span class="absolute top-2 right-2 w-2 h-2 bg-neon-red rounded-full shadow-[0_0_8px_rgba(239,68,68,1)] animate-pulse"></span>
+          </button>
+          
+          <a *ngIf="isAdmin || isUser" routerLink="/login" class="flex items-center gap-2 bg-gradient-to-r from-red-500/10 to-red-600/5 border border-red-500/30 hover:bg-red-500/20 hover:border-red-500 text-red-500 hover:text-red-400 px-3 sm:px-5 py-2.5 rounded-2xl text-xs font-black uppercase tracking-widest transition-all shadow-md group">
+            <span class="hidden sm:block">ÇIKIŞ YAP</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+          </a>
+      </div>
+
+  </div>
+</div>
